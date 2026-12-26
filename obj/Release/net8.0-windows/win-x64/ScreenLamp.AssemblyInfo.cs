@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ScreenLamp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a36d3bbb2ff8835904f8d784f0490ed7123ba328")]
 [assembly: System.Reflection.AssemblyProductAttribute("ScreenLamp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ScreenLamp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

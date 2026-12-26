@@ -45,6 +45,7 @@ internal sealed class LampForm : Form
     private readonly string settingsPath;
 
     private bool enabled = true;
+    private bool showHints = true;
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool RegisterHotKey(
@@ -69,6 +70,8 @@ internal sealed class LampForm : Form
         ShowInTaskbar = false;
         TopMost = true;
         AutoScaleMode = AutoScaleMode.None;
+        ResizeRedraw = true;
+        DoubleBuffered = true;
 
         menu = new ContextMenuStrip();
 
@@ -115,6 +118,8 @@ internal sealed class LampForm : Form
         success &= RegisterHotKey(Handle, 4, modifiers, (uint)Keys.Right);
         success &= RegisterHotKey(Handle, 5, modifiers, (uint)Keys.Left);
 
+        success &= RegisterHotKey(Handle, 6, modifiers, (uint)Keys.H);
+
         if (!success)
         {
             MessageBox.Show(
@@ -127,7 +132,7 @@ internal sealed class LampForm : Form
 
     protected override void OnHandleDestroyed(EventArgs e)
     {
-        for (int i = 1; i <= 5; i++)
+        for (int i = 1; i <= 6; i++)
             UnregisterHotKey(Handle, i);
 
         base.OnHandleDestroyed(e);
@@ -140,14 +145,77 @@ internal sealed class LampForm : Form
             switch (m.WParam.ToInt32())
             {
                 case 1: ToggleLamp(); break;
-                case 2: ChangeHeight(5); break;
-                case 3: ChangeHeight(-5); break;
+                case 2: ChangeHeight(-5); break;
+                case 3: ChangeHeight(5); break;
                 case 4: ChangeBrightness(5); break;
                 case 5: ChangeBrightness(-5); break;
+                case 6:
+                    showHints = !showHints;
+                    Invalidate();
+                    break;
             }
         }
 
         base.WndProc(ref m);
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        base.OnPaint(e);
+
+        if (!showHints)
+            return;
+
+        using var keyFont = new Font("Segoe UI", 11f, FontStyle.Bold);
+        using var textFont = new Font("Segoe UI", 11f);
+
+        double brightness = settings.Brightness / 100.0;
+
+        using var brush = new SolidBrush(
+            brightness >= 0.5
+                ? Color.FromArgb(140, Color.Black)
+                : Color.FromArgb(180, Color.White));
+
+        var shortcuts = new (string Key, string Action)[]
+        {
+            ("Ctrl + Alt + L", "Toggle lamp"),
+            ("Ctrl + Alt + ↑", "Decrease height"),
+            ("Ctrl + Alt + ↓", "Increase height"),
+            ("Ctrl + Alt + →", "Increase brightness"),
+            ("Ctrl + Alt + ←", "Decrease brightness"),
+            ("Ctrl + Alt + H", "Toggle shortcuts")
+        };
+
+        const int rowHeight = 24;
+        const int columnGap = 24;
+        const int bottomPadding = 20;
+
+        float keyWidth = shortcuts.Max(item =>
+            e.Graphics.MeasureString(item.Key, keyFont).Width);
+
+        float textWidth = shortcuts.Max(item =>
+            e.Graphics.MeasureString(item.Action, textFont).Width);
+
+        float totalWidth = keyWidth + columnGap + textWidth;
+        float x = (ClientSize.Width - totalWidth) / 2;
+
+        float y = Math.Max(0,
+            ClientSize.Height - shortcuts.Length * rowHeight - bottomPadding);
+
+        e.Graphics.TextRenderingHint =
+            System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+
+        foreach (var item in shortcuts)
+        {
+            e.Graphics.DrawString(
+                item.Key, keyFont, brush, x, y);
+
+            e.Graphics.DrawString(
+                item.Action, textFont, brush,
+                x + keyWidth + columnGap, y);
+
+            y += rowHeight;
+        }
     }
 
     private void ToggleLamp()
@@ -313,5 +381,10 @@ internal sealed class LampForm : Form
         base.OnFormClosed(e);
     }
 }
+
+
+
+
+
 
 
