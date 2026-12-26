@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "tk6wfZXRs4g=",
+  "success": true,
+  "projectFilePath": "X:\\projects\\ScreenLamp\\ScreenLamp.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\user\\.nuget\\packages\\microsoft.net.illink.tasks\\8.0.19\\microsoft.net.illink.tasks.8.0.19.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,14 @@
+X:\projects\ScreenLamp\obj\Debug\net8.0-windows\ScreenLamp.GeneratedMSBuildEditorConfig.editorconfig
+X:\projects\ScreenLamp\obj\Debug\net8.0-windows\ScreenLamp.AssemblyInfoInputs.cache
+X:\projects\ScreenLamp\obj\Debug\net8.0-windows\ScreenLamp.AssemblyInfo.cs
+X:\projects\ScreenLamp\obj\Debug\net8.0-windows\ScreenLamp.csproj.CoreCompileInputs.cache
+X:\projects\ScreenLamp\bin\Debug\net8.0-windows\ScreenLamp.exe
+X:\projects\ScreenLamp\bin\Debug\net8.0-windows\ScreenLamp.deps.json
+X:\projects\ScreenLamp\bin\Debug\net8.0-windows\ScreenLamp.runtimeconfig.json
+X:\projects\ScreenLamp\bin\Debug\net8.0-windows\ScreenLamp.dll
+X:\projects\ScreenLamp\bin\Debug\net8.0-windows\ScreenLamp.pdb
+X:\projects\ScreenLamp\obj\Debug\net8.0-windows\ScreenLamp.dll
+X:\projects\ScreenLamp\obj\Debug\net8.0-windows\refint\ScreenLamp.dll
+X:\projects\ScreenLamp\obj\Debug\net8.0-windows\ScreenLamp.pdb
+X:\projects\ScreenLamp\obj\Debug\net8.0-windows\ScreenLamp.genruntimeconfig.cache
+X:\projects\ScreenLamp\obj\Debug\net8.0-windows\ref\ScreenLamp.dll
