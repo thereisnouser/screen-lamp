@@ -28,7 +28,7 @@ A lightweight Windows utility that turns the upper part of your monitor into a c
 ## Installation
 
 1. Install the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) if needed.
-2. Download [ScreenLamp.exe](https://github.com/thereisnouser/ScreenLamp/releases/latest/download/ScreenLamp.exe).
+2. Download [ScreenLamp.exe](https://github.com/thereisnouser/screen-lamp/releases/latest/download/ScreenLamp.exe).
 3. Run the executable.
 
 No installation required.
@@ -57,3 +57,4 @@ dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile
 ## License
 
 [MIT](LICENSE)
+
